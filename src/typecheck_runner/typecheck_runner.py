@@ -151,7 +151,7 @@ def _parse_command(
         ]
 
     req = Requirement(command)
-    checker = req.name
+    checker = req.name  # pylint: disable=redefined-variable-type
 
     idx = args.index(uvx_delimiter) if uvx_delimiter in args else len(args)
     checker_args = args[:idx]
