@@ -412,7 +412,7 @@ def test__parser_command_uvx(
 )
 @patch("typecheck_runner.typecheck_runner.shutil.which", side_effect=_dummy_which)
 def test__parse_command_no_uvx(
-    mock_which: Any,  # ruff:ignore[unused-function-argument]
+    mock_which: Any,  # ruff:ignore[unused-function-parameter]
     command: str,
     expected_command: str,
     expected_args: list[str],
@@ -427,7 +427,7 @@ def test__parse_command_no_uvx(
 def test__parse_command_no_uvx_no_which() -> None:
     with patch(
         "typecheck_runner.typecheck_runner.shutil.which",
-        side_effect=lambda x: None,  # pyright: ignore[reportUnknownLambdaType]  # ruff:ignore[unused-lambda-argument]  # pyrefly: ignore [implicit-any-lambda]
+        side_effect=lambda x: None,  # pyright: ignore[reportUnknownLambdaType]  # ruff:ignore[unused-lambda-parameter]  # pyrefly: ignore [implicit-any-lambda]
     ):
         assert typecheck_runner._parse_command("hello -b --c", True, "", []) == (
             "hello",
@@ -578,7 +578,7 @@ def test__run_checker(
 @patch("typecheck_runner.typecheck_runner._run_checker", autospec=True, return_value=0)
 @patch("typecheck_runner.typecheck_runner.shutil.which", side_effect=_dummy_which)
 def test_main(
-    mocked_which: Any,  # ruff:ignore[unused-function-argument]
+    mocked_which: Any,  # ruff:ignore[unused-function-parameter]
     mocked_run_checker: Any,
     checkers: list[str],
     args: Sequence[str],
@@ -624,7 +624,7 @@ def test_main(
 @patch("typecheck_runner.typecheck_runner._run_checker", autospec=True, return_value=1)
 @patch("typecheck_runner.typecheck_runner.shutil.which", side_effect=_identity)
 def test_main_fail_fast(
-    mocked_which: Any,  # ruff:ignore[unused-function-argument]
+    mocked_which: Any,  # ruff:ignore[unused-function-parameter]
     mocked_run_checker: Any,
     checkers: list[str],
     args: Sequence[str],
