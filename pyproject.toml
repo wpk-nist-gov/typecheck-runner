@@ -65,7 +65,7 @@ type = [
 basedpyright = [ "basedpyright>=1.40.3" ]
 ipython = [ "ipython" ]
 mypy = [ "mypy[faster-cache]>=2.5.0" ]
-nox = [ "nox>=2026.10.20" ]
+nox = [ "nox>=2026.12.24" ]
 pylint = [ "pylint" ]
 pytest = [ "pytest" ]
 test-extras = [
